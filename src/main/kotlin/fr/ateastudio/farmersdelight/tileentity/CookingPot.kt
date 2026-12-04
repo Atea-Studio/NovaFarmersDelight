@@ -173,10 +173,10 @@ class CookingPot(
         super.handleBreak(ctx)
     }
     
-    override fun getDrops(includeSelf: Boolean): List<ItemStack> {
-        val drop = createDropsWithoutStoredXp(includeSelf)
-        if (!includeSelf) return drop
-        
+    override fun getBlockDrops(ctx: Context<BlockBreak>): List<ItemStack> {
+        val drop = createDropsWithoutStoredXp(ctx)
+        if (drop.isEmpty()) return drop
+
         val self = drop[0]
         if (mealStorageInventory.isEmpty) {
             val lore = Component.translatable("farmersdelight.tooltip.cooking_pot.empty")
@@ -209,11 +209,11 @@ class CookingPot(
         return drop
     }
 
-    private fun createDropsWithoutStoredXp(includeSelf: Boolean): List<ItemStack> {
+    private fun createDropsWithoutStoredXp(ctx: Context<BlockBreak>): List<ItemStack> {
         val previousStoredXp = storedXp
         storedXp = 0.0f
         return try {
-            super.getDrops(includeSelf)
+            super.getBlockDrops(ctx)
         } finally {
             storedXp = previousStoredXp
         }

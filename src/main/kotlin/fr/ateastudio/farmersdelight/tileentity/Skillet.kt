@@ -116,10 +116,10 @@ class Skillet(
         placedSkillet = placed.withHandheldCooking(null)
     }
 
-    override fun getDrops(includeSelf: Boolean): List<ItemStack> {
+    override fun getBlockDrops(ctx: Context<BlockBreak>): List<ItemStack> {
         // The block has no linked item type, so the skillet item is added explicitly.
-        val drops = super.getDrops(includeSelf).toMutableList()
-        if (includeSelf) drops += skilletItem()
+        val drops = super.getBlockDrops(ctx).toMutableList()
+        drops += skilletItem()
         return drops
     }
 
