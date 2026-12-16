@@ -1,5 +1,10 @@
 group = "fr.ateastudio.farmersdelight"
-version = "1.5.1"
+// Version = tag de la release GitHub (v1.6.0 -> 1.6.0), via -PversionOverride=1.6.0
+// En local, sans -PversionOverride, on retombe sur la version de dev ci-dessous.
+version = (project.findProperty("versionOverride") as String?)
+    ?.removePrefix("v")
+    ?.takeIf { it.matches(Regex("""\d+\.\d+\.\d+.*""")) }
+    ?: "1.5.1"
 
 plugins {
     alias(libs.plugins.kotlin)
