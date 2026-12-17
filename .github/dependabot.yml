@@ -1,0 +1,18 @@
+# .github/dependabot.yml
+# Dependabot ouvre des PRs hebdomadaires pour Gradle, le catalogue Nova
+# (donc Kotlin, via libs.plugins.kotlin), les dépendances Gradle et les
+# GitHub Actions. Il ne merge rien tout seul : la CI doit passer, tu relis.
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
