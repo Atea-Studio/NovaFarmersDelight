@@ -41,7 +41,7 @@ jobs:
         run: ./gradlew test addonJar -PversionOverride="${{ steps.version.outputs.version }}" -PoutDir=artifacts
 
       - name: Upload jar to release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: artifacts/*.jar
           fail_on_unmatched_files: true
